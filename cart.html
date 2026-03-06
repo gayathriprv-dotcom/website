@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Tvari Fashion Pvt Ltd</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Tvari Fashion</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="section-title">Your Cart</h1>
+
+    <div id="cart-content">
+      <div class="cart-table-wrap" id="cart-table-wrap" style="display: none;">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+        <div class="cart-total">Total: ₹<span id="cart-total">0</span></div>
+        <div style="padding: 1rem 2rem; text-align: right;">
+          <a href="checkout.html" class="btn-checkout">Proceed to Checkout</a>
+        </div>
+      </div>
+      <div class="empty-cart-msg" id="empty-cart-msg">
+        <p>Your cart is empty.</p>
+        <p><a href="products.html">Browse products</a> to add items.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tvari Fashion Pvt Ltd. Quality fashion, 45-min delivery in Bangalore.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderCart() {
+      var cart = getCart();
+      var wrap = document.getElementById('cart-table-wrap');
+      var empty = document.getElementById('empty-cart-msg');
+      var body = document.getElementById('cart-body');
+      var totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        wrap.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrap.style.display = 'block';
+
+      var total = 0;
+      body.innerHTML = cart.map(function(item) {
+        var subtotal = item.price * (item.qty || 1);
+        total += subtotal;
+        return '<tr>' +
+          '<td>' + (item.name || 'Item') + '</td>' +
+          '<td>₹' + item.price + '</td>' +
+          '<td><input type="number" min="1" value="' + (item.qty || 1) + '" data-id="' + item.id + '" class="qty-input" style="width:60px;padding:0.35rem;"></td>' +
+          '<td>₹' + subtotal + '</td>' +
+          '<td><button type="button" class="btn-remove" data-id="' + item.id + '" style="background:none;border:none;color:var(--burgundy);cursor:pointer;font-weight:600;">Remove</button></td>' +
+          '</tr>';
+      }).join('');
+
+      totalEl.textContent = total;
+
+      body.querySelectorAll('.qty-input').forEach(function(input) {
+        input.addEventListener('change', function() {
+          setQuantity(this.dataset.id, parseInt(this.value, 10) || 1);
+          renderCart();
+          updateCartCount();
+        });
+      });
+      body.querySelectorAll('.btn-remove').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          removeFromCart(this.dataset.id);
+          renderCart();
+          updateCartCount();
+        });
+      });
+    }
+
+    renderCart();
+    updateCartCount();
+  </script>
+</body>
+</html>

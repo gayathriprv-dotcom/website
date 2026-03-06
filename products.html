@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Tvari Fashion Pvt Ltd</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Tvari Fashion</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="section-title">Our Range</h1>
+    <p class="text-center mb-2" style="color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto;">
+      From modern to ethnic, chic to classy — quality-oriented fashion for every occasion. Delivered in Bangalore within 45 mins.
+    </p>
+
+    <div class="category-filters">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="ethnic">Ethnic</button>
+      <button class="filter-btn" data-category="modern">Modern</button>
+      <button class="filter-btn" data-category="chic">Chic</button>
+      <button class="filter-btn" data-category="classy">Classy</button>
+    </div>
+
+    <!-- Rectangular swipe-through carousel -->
+    <section class="carousel-wrap">
+      <h2 class="carousel-title">Swipe through — New Arrivals</h2>
+      <div class="carousel-track" id="products-carousel">
+        <div class="carousel-item" data-category="ethnic">
+          <div class="product-image">Saree</div>
+          <div class="product-info">
+            <h3>Silk Saree</h3>
+            <span class="price">₹2,799</span>
+            <button class="btn-add-cart" data-id="p1" data-name="Silk Saree" data-price="2799">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="modern">
+          <div class="product-image">Casual</div>
+          <div class="product-info">
+            <h3>Casual Top & Palazzo</h3>
+            <span class="price">₹1,499</span>
+            <button class="btn-add-cart" data-id="p2" data-name="Casual Top & Palazzo" data-price="1499">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="chic">
+          <div class="product-image">Chic</div>
+          <div class="product-info">
+            <h3>Chic Midi Dress</h3>
+            <span class="price">₹1,899</span>
+            <button class="btn-add-cart" data-id="p3" data-name="Chic Midi Dress" data-price="1899">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="classy">
+          <div class="product-image">Kurti</div>
+          <div class="product-info">
+            <h3>Classy Anarkali Kurti</h3>
+            <span class="price">₹1,599</span>
+            <button class="btn-add-cart" data-id="p4" data-name="Classy Anarkali Kurti" data-price="1599">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="ethnic">
+          <div class="product-image">Lehenga</div>
+          <div class="product-info">
+            <h3>Party Lehenga</h3>
+            <span class="price">₹3,999</span>
+            <button class="btn-add-cart" data-id="p5" data-name="Party Lehenga" data-price="3999">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="modern">
+          <div class="product-image">Western</div>
+          <div class="product-info">
+            <h3>Modern Blazer Set</h3>
+            <span class="price">₹2,299</span>
+            <button class="btn-add-cart" data-id="p6" data-name="Modern Blazer Set" data-price="2299">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="chic">
+          <div class="product-image">Chic</div>
+          <div class="product-info">
+            <h3>Chic Jumpsuit</h3>
+            <span class="price">₹1,699</span>
+            <button class="btn-add-cart" data-id="p7" data-name="Chic Jumpsuit" data-price="1699">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item" data-category="classy">
+          <div class="product-image">Salwar</div>
+          <div class="product-info">
+            <h3>Classy Salwar Suit</h3>
+            <span class="price">₹2,199</span>
+            <button class="btn-add-cart" data-id="p8" data-name="Classy Salwar Suit" data-price="2199">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Full Product Range</h2>
+    <div class="product-grid" id="product-grid">
+      <div class="product-card" data-category="ethnic">
+        <div class="product-image">Ethnic</div>
+        <div class="product-info">
+          <h3>Cotton Saree</h3>
+          <span class="price">₹1,299</span>
+          <button class="btn-add-cart" data-id="g1" data-name="Cotton Saree" data-price="1299">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="modern">
+        <div class="product-image">Modern</div>
+        <div class="product-info">
+          <h3>Printed Shirt & Trouser</h3>
+          <span class="price">₹1,399</span>
+          <button class="btn-add-cart" data-id="g2" data-name="Printed Shirt & Trouser" data-price="1399">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="chic">
+        <div class="product-image">Chic</div>
+        <div class="product-info">
+          <h3>Chic Wrap Dress</h3>
+          <span class="price">₹1,599</span>
+          <button class="btn-add-cart" data-id="g3" data-name="Chic Wrap Dress" data-price="1599">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="classy">
+        <div class="product-image">Classy</div>
+        <div class="product-info">
+          <h3>Classy Kurti with Dupatta</h3>
+          <span class="price">₹1,799</span>
+          <button class="btn-add-cart" data-id="g4" data-name="Classy Kurti with Dupatta" data-price="1799">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="ethnic">
+        <div class="product-image">Ethnic</div>
+        <div class="product-info">
+          <h3>Designer Saree</h3>
+          <span class="price">₹3,499</span>
+          <button class="btn-add-cart" data-id="g5" data-name="Designer Saree" data-price="3499">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-category="modern">
+        <div class="product-image">Modern</div>
+        <div class="product-info">
+          <h3>Casual Co-ord Set</h3>
+          <span class="price">₹999</span>
+          <button class="btn-add-cart" data-id="g6" data-name="Casual Co-ord Set" data-price="999">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tvari Fashion Pvt Ltd. Quality fashion, 45-min delivery in Bangalore.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function bindAddToCart() {
+      document.querySelectorAll('.btn-add-cart').forEach(function(btn) {
+        btn.onclick = function() {
+          addToCart({
+            id: this.dataset.id,
+            name: this.dataset.name,
+            price: parseInt(this.dataset.price, 10),
+            qty: 1
+          });
+          updateCartCount();
+        };
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        var cat = this.dataset.category;
+        document.querySelectorAll('.product-card, .carousel-item').forEach(function(el) {
+          var itemCat = el.dataset.category;
+          el.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    bindAddToCart();
+    updateCartCount();
+  </script>
+</body>
+</html>

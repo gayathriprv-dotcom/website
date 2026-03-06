@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tvari Fashion Pvt Ltd | Bangalore 45-Min Delivery</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Tvari Fashion</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tvari Fashion Pvt Ltd</h1>
+      <p class="tagline">Quality fashion, delivered to your door in Bangalore within 45 minutes.</p>
+      <span class="delivery-badge">⚡ 45-Min Delivery in Bangalore</span>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">From modern to ethnic, chic to classy — a wide range of styles, all quality-oriented.</p>
+      <a href="products.html" class="cta-button">Shop Now</a>
+    </section>
+
+    <h2 class="section-title">Why Tvari Fashion</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <h3>⚡ 45-Min Delivery</h3>
+        <p>Fast delivery across Bangalore so you get your order when you need it.</p>
+      </div>
+      <div class="value-card">
+        <h3>Wide Variety</h3>
+        <p>Modern to ethnic, chic to classy — every style under one roof.</p>
+      </div>
+      <div class="value-card">
+        <h3>Quality First</h3>
+        <p>We focus on quality fabrics and craftsmanship in every piece.</p>
+      </div>
+      <div class="value-card">
+        <h3>Bangalore Focus</h3>
+        <p>Built for Bangalore — local, reliable, and ready to serve you.</p>
+      </div>
+    </div>
+
+    <section class="carousel-wrap">
+      <h2 class="carousel-title">Featured Picks</h2>
+      <div class="carousel-track" id="featured-carousel">
+        <div class="carousel-item">
+          <div class="product-image">Ethnic Saree</div>
+          <div class="product-info">
+            <h3>Ethnic Saree Collection</h3>
+            <span class="price">₹2,499</span>
+            <button class="btn-add-cart" data-id="f1" data-name="Ethnic Saree" data-price="2499">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="product-image">Chic Western</div>
+          <div class="product-info">
+            <h3>Chic Western Dress</h3>
+            <span class="price">₹1,899</span>
+            <button class="btn-add-cart" data-id="f2" data-name="Chic Western Dress" data-price="1899">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="product-image">Classy Kurti</div>
+          <div class="product-info">
+            <h3>Classy Kurti Set</h3>
+            <span class="price">₹1,299</span>
+            <button class="btn-add-cart" data-id="f3" data-name="Classy Kurti Set" data-price="1299">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="product-image">Modern Casual</div>
+          <div class="product-info">
+            <h3>Modern Casual Wear</h3>
+            <span class="price">₹999</span>
+            <button class="btn-add-cart" data-id="f4" data-name="Modern Casual Wear" data-price="999">Add to Cart</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="product-image">Designer Lehenga</div>
+          <div class="product-info">
+            <h3>Designer Lehenga</h3>
+            <span class="price">₹4,499</span>
+            <button class="btn-add-cart" data-id="f5" data-name="Designer Lehenga" data-price="4499">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Tvari Fashion Pvt Ltd. Quality fashion, 45-min delivery in Bangalore.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll('#featured-carousel .btn-add-cart').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        addToCart({
+          id: this.dataset.id,
+          name: this.dataset.name,
+          price: parseInt(this.dataset.price, 10),
+          qty: 1
+        });
+        updateCartCount();
+      });
+    });
+    updateCartCount();
+  </script>
+</body>
+</html>
